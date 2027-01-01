@@ -1,5 +1,7 @@
 # agents-lint
 
+[Source](https://github.com/SuperInstance/agents-lint) · [API docs](https://docs.rs/agents-lint) · [crates.io](https://crates.io/crates/agents-lint)
+
 `agents-lint` reads a crate directory and checks that the agent-contract docs are present. It looks for `README.md`, `docs/guide.md`, and `docs/agents.md`. In `docs/agents.md` it looks for the headings `Call`, `Success`, `Failure`, `Invariants`, and `Out of scope`, plus a sentence or heading that names what a pass does not prove.
 
 The lint reads files. It does not compile the crate, run tests, or call the library.
@@ -7,6 +9,10 @@ The lint reads files. It does not compile the crate, run tests, or call the libr
 This is an independent crate. It has no dependencies.
 
 ## Install
+
+```sh
+cargo add agents-lint
+```
 
 The library name is `agents_lint`. The crate is independent.
 
@@ -51,6 +57,11 @@ A pass shows that the named files exist and that `docs/agents.md` has the requir
 2. On `passed: false`, read each finding. Do not invent the missing section.
 3. Do not treat a README Level 4 paragraph as a substitute for the marker in `docs/agents.md`.
 4. Read [docs/guide.md](docs/guide.md) for the heading rules and [docs/agents.md](docs/agents.md) for the call contract.
+
+## Related crates
+
+- [`frozen-guard`](https://crates.io/crates/frozen-guard): an example of a crate whose docs follow this contract
+- [`closed-kb`](https://crates.io/crates/closed-kb): another example
 
 ## License
 
