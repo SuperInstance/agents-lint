@@ -186,16 +186,25 @@ fn missing_guide_and_readme_are_separate_findings() {
 
 #[test]
 fn dpt_surface_fixture_passes() {
-    let report = check_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/dpt-surface"));
+    let report = check_dir(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/dpt-surface"
+    ));
     assert!(report.passed, "dpt-surface findings: {:?}", report.findings);
     assert!(report.findings.is_empty());
 }
 
 #[test]
 fn ais_lines_fixture_reports_what_the_tree_holds() {
-    let agents = fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/ais-lines/docs/agents.md"))
-        .expect("ais-lines docs/agents.md is a read-only fixture");
-    let report = check_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/ais-lines"));
+    let agents = fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/ais-lines/docs/agents.md"
+    ))
+    .expect("ais-lines docs/agents.md is a read-only fixture");
+    let report = check_dir(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/ais-lines"
+    ));
     let has_marker = agents.contains("does-not-prove") || agents.contains("Does not prove");
     if has_marker {
         assert!(report.passed, "ais-lines findings: {:?}", report.findings);
